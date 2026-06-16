@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Venda - Aprovart Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="assets/logo.png" alt="Aprovart" onerror="this.src='https://via.placeholder.com/180x60?text=APROVART'">
+            <h2>APROVART</h2>
+            <span>Digital</span>
+        </div>
+
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="vendas.html" class="active"><i class="fa-solid fa-cart-shopping"></i> Nova Venda</a>
+            <a href="associados.html"><i class="fa-solid fa-users"></i> Associados</a>
+            <a href="marcas.html"><i class="fa-solid fa-tag"></i> Marcas</a>
+            <a href="produtos.html"><i class="fa-solid fa-box"></i> Produtos</a>
+            <a href="#"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a>
+            <a href="#"><i class="fa-solid fa-store"></i> Feiras</a>
+            <a href="#"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
+            <a href="#"><i class="fa-solid fa-bell"></i> Alertas</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <strong>Aprovart Digital</strong>
+                <p>Administrador</p>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Nova Venda</h1>
+                <p>Atendimento no balcão e divisão de pagamentos</p>
+            </div>
+            
+            <div class="header-right">
+                <!-- CALENDÁRIO ISOLADO (Texto Fixo e Seguro até criarmos a Agenda) -->
+                <div class="date-picker-container" style="cursor: default; background: #f8f8f8; pointer-events: none;">
+                    <i class="fa-regular fa-calendar" style="color: #999;"></i>
+                    <span style="color: #666; font-weight: 500;">15/06/2026</span>
+                </div>
+
+                <div class="notification" id="bellIcon">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notifBadge">2</span>
+                    
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h4>Notificações</h4>
+                            <button id="clearNotifs">Limpar tudo</button>
+                        </div>
+                        <div class="notif-body" id="notifList">
+                            <div class="notif-item">
+                                <div class="notif-text">
+                                    <strong>Estoque Baixo</strong>
+                                    <p>Geleia de Pimenta (M. Silva) atingiu 0 unidades.</p>
+                                </div>
+                                <button class="close-notif"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="pdv-container">
+            
+            <!-- LADO ESQUERDO: Catálogo e Busca -->
+            <div class="pdv-left">
+                <div class="pdv-search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="pdvSearchInput" placeholder="Busque por nome ou marca..." autofocus>
+                </div>
+
+                <div class="pdv-categories" id="pdvCategorias">
+                    <button class="cat-pill active" data-cat="Todos">Todos</button>
+                    <button class="cat-pill" data-cat="Doces">Doces</button>
+                    <button class="cat-pill" data-cat="Hortaliças">Hortaliças</button>
+                    <button class="cat-pill" data-cat="Vinhos">Vinhos</button>
+                    <button class="cat-pill" data-cat="Apicultura">Apicultura</button>
+                </div>
+
+                <div class="pdv-products-grid" id="pdvVitrine">
+                    <div class="pdv-item" data-nome="Doce de Leite 500g" data-marca="M. Silva" data-cat="Doces" onclick="adicionarAoCarrinho(1, 'Doce de Leite 500g', 'M. Silva', 25.00, 'Lote A (01/12/26)', 'Marcelina Silva')">
+                        <div class="pdv-item-img"><i class="fa-solid fa-jar"></i></div>
+                        <div class="pdv-item-info">
+                            <strong>Doce de Leite 500g</strong>
+                            <small>M. Silva</small>
+                            <span class="pdv-item-price">R$ 25,00</span>
+                        </div>
+                    </div>
+
+                    <div class="pdv-item" data-nome="Alface Crespa Orgânica" data-marca="Sítio Boa Vista" data-cat="Hortaliças" onclick="adicionarAoCarrinho(2, 'Alface Crespa', 'Sítio Boa Vista', 5.00, 'Colheita: Hoje', 'João Ferreira')">
+                        <div class="pdv-item-img" style="color:#0288D1;"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="pdv-item-info">
+                            <strong>Alface Crespa</strong>
+                            <small>Sítio Boa Vista</small>
+                            <span class="pdv-item-price">R$ 5,00</span>
+                        </div>
+                    </div>
+
+                    <div class="pdv-item" data-nome="Mel Silvestre 250g" data-marca="Mel da Serra" data-cat="Apicultura" onclick="adicionarAoCarrinho(3, 'Mel Silvestre 250g', 'Mel da Serra', 30.00, 'Lote 1 (05/28)', 'Ana Paula')">
+                        <div class="pdv-item-img" style="color:#D6A53B;"><i class="fa-solid fa-jar-wheat"></i></div>
+                        <div class="pdv-item-info">
+                            <strong>Mel Silvestre 250g</strong>
+                            <small>Mel da Serra</small>
+                            <span class="pdv-item-price">R$ 30,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LADO DIREITO: Carrinho -->
+            <div class="pdv-right">
+                
+                <div class="pdv-security-alert">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p><strong>Atenção:</strong> Sempre confira no celular do cliente se o Pix consta como <strong>"Realizada"</strong> e não "Agendada".</p>
+                </div>
+
+                <div class="pdv-cart-container">
+                    <div class="pdv-cart-header">
+                        <h3><i class="fa-solid fa-basket-shopping"></i> Carrinho</h3>
+                        <button class="btn-clear-cart" id="btnEsvaziar">Esvaziar</button>
+                    </div>
+
+                    <!-- Div de Rolagem do Carrinho -->
+                    <div class="pdv-cart-items" style="position: relative;">
+                        <!-- MENSAGEM DE VAZIO Protegida aqui fora -->
+                        <div class="empty-cart-message" id="emptyCartMsg" style="display: block;">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                            <p>O carrinho está vazio.<br>Clique nos produtos ao lado para adicionar.</p>
+                        </div>
+                        
+                        <!-- LISTA REAL ONDE OS PRODUTOS ENTRAM -->
+                        <div id="cartActualList" style="display: flex; flex-direction: column; gap: 15px; width: 100%;"></div>
+                    </div>
+
+                    <div class="pdv-cart-footer">
+                        <div class="pdv-cart-total">
+                            <span>Total da Venda:</span>
+                            <strong id="cartTotalValue">R$ 0,00</strong>
+                        </div>
+                        <button class="btn-checkout" id="btnFinalizarVenda" disabled>
+                            Concluir Venda <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- MODAL DO PIX -->
+    <div class="modal-overlay" id="modalPixVenda">
+        <div class="modal-card" style="width: 420px; text-align: center;">
+            <div class="modal-header" style="justify-content: center; position: relative;">
+                <h2 style="font-size: 1.1rem;">Pagamento Pix</h2>
+                <button class="close-modal-btn" id="closePixModal" style="position: absolute; right: 20px;">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <h3 id="pixMarcaNome" style="color: var(--texto); margin-bottom: 2px;">M. Silva</h3>
+                <small id="pixTitularNome" style="color: var(--cinza); display: block; margin-bottom: 10px;">Titular: Marcelina Silva</small>
+                
+                <h1 id="pixValorPagar" style="color: var(--verde); font-size: 2.5rem; margin-bottom: 20px;">R$ 50,00</h1>
+                
+                <div id="pixAreaQR">
+                    <div style="background: white; border: 1px solid #EAEAEA; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 20px;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=SimulacaoPixAprovart" alt="QR Code Pix" style="width: 180px; height: 180px;">
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--cinza); margin-bottom: 20px;">Peça ao cliente para escanear com o aplicativo do banco.</p>
+                    <button class="btn-primary" id="btnConfirmarPix" style="width: 100%; justify-content: center;">Confirmar Pagamento</button>
+                </div>
+
+                <div id="pixAreaSucesso" style="display: none; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="width: 60px; height: 60px; background: #E8F5E9; color: #2E7D32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <strong style="color: var(--texto);">Pagamento Confirmado!</strong>
+                    <button class="btn-primary" id="btnWhatsApp" style="width: 100%; justify-content: center; background: #25D366; color: white; gap: 8px;">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Enviar Comprovante
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts carregados em ordem segura -->
+    <script src="main.js"></script>
+    <script src="vendas.js"></script>
+</body>
+</html>

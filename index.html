@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprovart Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="assets/logo.png" alt="Aprovart">
+            <h2>APROVART</h2>
+            <span>Digital</span>
+        </div>
+
+        <nav>
+    <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+    <a href="vendas.html"><i class="fa-solid fa-cart-shopping"></i> Nova Venda</a>
+    <a href="associados.html"><i class="fa-solid fa-users"></i> Associados</a>
+    <a href="marcas.html"><i class="fa-solid fa-tag"></i> Marcas</a>
+    <a href="produtos.html"><i class="fa-solid fa-box"></i> Produtos</a>
+    <a href="#"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a>
+    <a href="#"><i class="fa-solid fa-store"></i> Feiras</a>
+    <a href="#"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
+    <a href="#"><i class="fa-solid fa-bell"></i> Alertas</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <strong>Aprovart Digital</strong>
+                <p>Administrador</p>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Bem-vindo(a) ao Aprovart Digital</p>
+            </div>
+           <div class="header-right">
+    <div class="date-picker-container" id="datePickerBtn" title="Clique para alterar a data">
+        <i class="fa-regular fa-calendar"></i>
+        <span id="dateDisplay">Carregando data...</span>
+        <input type="date" id="hiddenDateInput">
+    </div>
+
+    <div class="notification" id="bellIcon">
+        <i class="fa-regular fa-bell"></i>
+        <span id="notifBadge">2</span>
+        
+        <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+                <h4>Notificações</h4>
+                <button id="clearNotifs">Limpar tudo</button>
+            </div>
+            <div class="notif-body" id="notifList">
+                <div class="notif-item">
+                    <div class="notif-text">
+                        <strong>Estoque Baixo</strong>
+                        <p>Geleia de Pimenta (M. Silva) atingiu 0 unidades.</p>
+                    </div>
+                    <button class="close-notif"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-text">
+                        <strong>Pix Confirmado</strong>
+                        <p>Recebimento de R$ 45,00 para Sítio Boa Vista.</p>
+                    </div>
+                    <button class="close-notif"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </header>
+
+        <section class="cards">
+            <div class="card green">
+                <i class="fa-solid fa-box"></i>
+                <h3>Produtos</h3>
+                <span>328</span>
+                <small>+12 este mês</small>
+            </div>
+            <div class="card purple">
+                <i class="fa-solid fa-users"></i>
+                <h3>Associados</h3>
+                <span>70</span>
+                <small>+5 este mês</small>
+            </div>
+            <div class="card gold">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Vendas do Mês</h3>
+                <span>R$ 12.450</span>
+                <small>+18%</small>
+            </div>
+            <div class="card red">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Alertas</h3>
+                <span>15</span>
+                <small>3 não lidos</small>
+            </div>
+            <div class="card vinho">
+                <i class="fa-solid fa-coins"></i>
+                <h3>Comissão</h3>
+                <span>R$ 1.245</span>
+                <small>10% das vendas</small>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="chart-card">
+                <h2>Vendas dos últimos 6 meses</h2>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="activities">
+                <div class="section-header">
+                    <h2>Atividades</h2>
+                    <a href="#">Ver todas</a>
+                </div>
+                <div class="activities-list">
+                    <div class="activity">
+                        <div class="activity-left">
+                            <div class="activity-icon"><i class="fa-solid fa-user-plus"></i></div>
+                            <div class="activity-texts">
+                                <strong>Novo associado cadastrado</strong>
+                                <p>Sítio Boa Vista</p>
+                            </div>
+                        </div>
+                        <div class="activity-right">
+                            <small>Hoje, 10:30</small>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-left">
+                            <div class="activity-icon"><i class="fa-solid fa-box"></i></div>
+                            <div class="activity-texts">
+                                <strong>Novo produto cadastrado</strong>
+                                <p>Vinho Tinto Seco 750ml</p>
+                            </div>
+                        </div>
+                        <div class="activity-right">
+                            <small>Hoje, 09:15</small>
+                        </div>
+                    </div>
+
+                    <div class="activity">
+                        <div class="activity-left">
+                            <div class="activity-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="activity-texts">
+                                <strong>Venda realizada</strong>
+                                <p>Pedido #1042</p>
+                            </div>
+                        </div>
+                        <div class="activity-right">
+                            <small>Ontem, 16:45</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerts">
+                <h2>Alertas</h2>
+                <div class="alerts-list">
+                    <div class="alert-item danger">
+                        <strong>Produtos vencidos</strong>
+                        <p>3 aguardando retirada</p>
+                    </div>
+                    <div class="alert-item warning">
+                        <strong>Estoque baixo</strong>
+                        <p>7 produtos precisam de reposição</p>
+                    </div>
+                    <div class="alert-item attention">
+                        <strong>Produtos vencendo</strong>
+                        <p>5 vencem em até 7 dias</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-banner">
+            <div class="footer-community">
+                <div class="footer-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <div>
+                    <strong style="font-size: 0.95rem; color: var(--vinho);">PRÓXIMA FEIRA</strong>
+                    <p style="font-weight: 600; color: var(--texto); margin-top: 2px; font-size: 0.85rem;">Feira da Vale</p>
+                    <p style="font-size: 0.75rem; color: var(--cinza);">15/07/2026</p>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-lists">
+                <strong>Participantes:</strong>
+                <ul>
+                    <li>M. Silva</li>
+                    <li>Sítio Boa Vista</li>
+                </ul>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-lists">
+                <strong>Próximos da fila:</strong>
+                <ul>
+                    <li>João Ferreira</li>
+                    <li>Maria Aparecida</li>
+                </ul>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-doc">
+                <strong>Documentação:</strong>
+                <div class="status-ok">
+                    <i class="fa-solid fa-check"></i> OK
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+<script src="main.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

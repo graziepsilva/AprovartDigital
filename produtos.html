@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Aprovart Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="assets/logo.png" alt="Aprovart" onerror="this.src='https://via.placeholder.com/180x60?text=APROVART'">
+            <h2>APROVART</h2>
+            <span>Digital</span>
+        </div>
+
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="vendas.html"><i class="fa-solid fa-cart-shopping"></i> Nova Venda</a>
+            <a href="associados.html"><i class="fa-solid fa-users"></i> Associados</a>
+            <a href="marcas.html"><i class="fa-solid fa-tag"></i> Marcas</a>
+            <a href="produtos.html" class="active"><i class="fa-solid fa-box"></i> Produtos</a>
+            <a href="#"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a>
+            <a href="#"><i class="fa-solid fa-store"></i> Feiras</a>
+            <a href="#"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
+            <a href="#"><i class="fa-solid fa-bell"></i> Alertas</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <strong>Aprovart Digital</strong>
+                <p>Administrador</p>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Gestão de Produtos</h1>
+                <p>Catálogo, controle de estoque e validades</p>
+            </div>
+            
+            <div class="header-right">
+                <!-- CALENDÁRIO GLOBAL -->
+                <div class="date-picker-container" id="datePickerBtn" title="Clique para alterar a data">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="dateDisplay">Carregando data...</span>
+                    <input type="date" id="hiddenDateInput">
+                </div>
+
+                <!-- NOTIFICAÇÕES GLOBAIS -->
+                <div class="notification" id="bellIcon">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notifBadge">2</span>
+                    
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h4>Notificações</h4>
+                            <button id="clearNotifs">Limpar tudo</button>
+                        </div>
+                        <div class="notif-body" id="notifList">
+                            <div class="notif-item">
+                                <div class="notif-text">
+                                    <strong>Estoque Baixo</strong>
+                                    <p>Geleia de Pimenta (M. Silva) atingiu 0 unidades.</p>
+                                </div>
+                                <button class="close-notif"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA DE AÇÕES E FILTROS -->
+        <section class="action-bar advanced-filters">
+            <button class="btn-primary" id="openModalNovoProdutoBtn">
+                <i class="fa-solid fa-plus"></i> Novo Produto
+            </button>
+            
+            <div class="filter-group">
+                <select class="filter-select">
+                    <option value="">Todas as Marcas</option>
+                    <option value="msilva">M. Silva</option>
+                    <option value="sitio">Sítio Boa Vista</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option value="">Validade</option>
+                    <option value="vencendo">Vencendo (7 dias)</option>
+                    <option value="vencido">Vencidos</option>
+                    <option value="ok">No prazo</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option value="">Estoque</option>
+                    <option value="baixo">Baixo (Menor que 5)</option>
+                    <option value="zerado">Zerado</option>
+                </select>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchProdutoInput" placeholder="Pesquisar produto ou código...">
+                </div>
+            </div>
+        </section>
+
+        <!-- TABELA DE PRODUTOS -->
+        <section class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Marca & Categoria</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                        <th>Status Validade</th>
+                        <th style="text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="produtosTableBody">
+                    <tr>
+                        <td>
+                            <div class="prod-cell">
+                                <div class="prod-mini-img"><i class="fa-solid fa-jar"></i></div>
+                                <div>
+                                    <strong>Doce de Leite 500g</strong>
+                                    <small style="color:var(--cinza); font-size:0.75rem;">Cod: 789102030</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>M. Silva</strong><br>
+                            <span class="badge" style="background: #FFF3E0; color: #E65100;">Doces</span>
+                        </td>
+                        <td><strong>R$ 25,00</strong></td>
+                        <td><span class="stock-ok">15 unid.</span></td>
+                        <td><span class="badge status-ativo">01/12/2026</span></td>
+                        <td class="table-actions">
+                            <button title="Ver Detalhes do Produto" class="action-btn view btn-view-produto"><i class="fa-solid fa-eye"></i></button>
+                            <button title="Editar" class="action-btn edit"><i class="fa-solid fa-pen"></i></button>
+                            <button title="Excluir" class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="prod-cell">
+                                <div class="prod-mini-img" style="background:#E1F5FE; color:#0288D1;"><i class="fa-solid fa-leaf"></i></div>
+                                <div>
+                                    <strong>Alface Crespa Orgânica</strong>
+                                    <small style="color:var(--cinza); font-size:0.75rem;">Cod: 789102031</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>Sítio Boa Vista</strong><br>
+                            <span class="badge" style="background: #E1F5FE; color: #0288D1;">Hortaliças</span>
+                        </td>
+                        <td><strong>R$ 4,50</strong></td>
+                        <td><span class="stock-danger">0 unid.</span></td>
+                        <td><span class="badge status-inativo">14/06/2026</span></td>
+                        <td class="table-actions">
+                            <button title="Ver Detalhes do Produto" class="action-btn view btn-view-produto"><i class="fa-solid fa-eye"></i></button>
+                            <button title="Editar" class="action-btn edit"><i class="fa-solid fa-pen"></i></button>
+                            <button title="Excluir" class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- MODAL: CADASTRAR PRODUTO -->
+    <div class="modal-overlay" id="modalNovoProduto">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-box"></i> Cadastrar Novo Produto</h2>
+                <button class="close-modal-btn" id="closeNovoProdutoBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="cadastroProdutoForm">
+                    <div class="form-grid">
+                        <div class="form-group max-width-2col">
+                            <label for="nomeProduto">Nome do Produto</label>
+                            <input type="text" id="nomeProduto" required placeholder="Ex: Geleia de Morango Artesanal">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marcaProduto">Marca Fornecedora</label>
+                            <select id="marcaProduto" required>
+                                <option value="">Selecione a Marca...</option>
+                                <option value="M. Silva">M. Silva</option>
+                                <option value="Sítio Boa Vista">Sítio Boa Vista</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoriaProduto">Categoria</label>
+                            <select id="categoriaProduto">
+                                <option>Doces</option>
+                                <option>Hortaliças</option>
+                                <option>Artesanato</option>
+                                <option>Queijos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="precoProduto">Preço de Venda (R$)</label>
+                            <input type="number" step="0.01" id="precoProduto" placeholder="0,00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="codigoProduto">Código / SKU <small>(Opcional)</small></label>
+                            <input type="text" id="codigoProduto" placeholder="Código de barras ou interno">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="validadeProduto">Data de Validade <small>(Lote Atual)</small></label>
+                            <input type="date" id="validadeProduto">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Foto do Produto</label>
+                            <label for="fotoProduto" class="file-upload-btn">
+                                <i class="fa-solid fa-camera"></i> Anexar Foto
+                            </label>
+                            <input type="file" id="fotoProduto" accept="image/*" style="display: none;">
+                        </div>
+                        
+                        <!-- MÁGICA DO QR CODE DO PRODUTO -->
+                        <div class="form-group max-width-2col qr-generator-box">
+                            <div class="qr-info">
+                                <strong><i class="fa-solid fa-qrcode"></i> QR Code do Produto (Venda Rápida)</strong>
+                                <p>Um QR Code único será gerado ao salvar. Ele vincula o preço deste produto diretamente à chave Pix da marca escolhida.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelNovoProdutoBtn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar Produto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VISÃO GERAL DO PRODUTO (DASHBOARD) -->
+    <div class="modal-overlay" id="modalVisaoProduto">
+        <div class="modal-card modal-large">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <h2 id="viewProdutoNome" style="margin: 0;"><i class="fa-solid fa-box"></i> Doce de Leite 500g</h2>
+                    <span class="badge status-ativo" style="font-size: 0.8rem;">M. Silva</span>
+                </div>
+                <button class="close-modal-btn" id="closeVisaoProdutoBtn">&times;</button>
+            </div>
+            
+            <div class="modal-body modal-dashboard">
+                <div class="produto-visao-grid">
+                    
+                    <!-- Coluna da Esquerda: Imagem, Preço e QR Code de Venda -->
+                    <div class="prod-col-left">
+                        <div class="info-box text-center">
+                            <div class="prod-foto-grande">
+                                <i class="fa-solid fa-jar"></i>
+                            </div>
+                            <h1 style="color: var(--vinho); margin: 10px 0;">R$ 25,00</h1>
+                            <span class="badge" style="background: #E8F5E9; color: #2E7D32; font-size:0.85rem;">Em Estoque: 15 unid.</span>
+                        </div>
+
+                        <div class="info-box qr-venda-box">
+                            <h3><i class="fa-solid fa-qrcode"></i> Venda Rápida</h3>
+                            <div class="qr-placeholder-grande">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=ExemploVendaProduto" alt="QR Code">
+                            </div>
+                            <p>Mostre ao cliente para pagamento direto na conta da marca.</p>
+                            <button class="btn-secondary" style="width: 100%; justify-content:center; margin-top:10px;"><i class="fa-solid fa-print"></i> Imprimir Etiqueta</button>
+                        </div>
+                    </div>
+
+                    <!-- Coluna da Direita: Histórico, Validade e Movimentações -->
+                    <div class="prod-col-right">
+                        
+                        <!-- Lotes e Validades -->
+                        <div class="info-box">
+                            <div class="info-header">
+                                <h3><i class="fa-regular fa-calendar-check"></i> Lotes e Validades</h3>
+                            </div>
+                            <div class="lotes-list">
+                                <div class="lote-item">
+                                    <div class="lote-data">Vence em: <strong>01/12/2026</strong></div>
+                                    <div class="lote-qtd">10 unid.</div>
+                                    <span class="stock-ok"><i class="fa-solid fa-circle-check"></i></span>
+                                </div>
+                                <div class="lote-item warning-bg">
+                                    <div class="lote-data">Vence em: <strong>20/06/2026</strong></div>
+                                    <div class="lote-qtd">5 unid.</div>
+                                    <span class="stock-warning"><i class="fa-solid fa-triangle-exclamation"></i> Próximo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Histórico de Preços -->
+                        <div class="info-box">
+                            <h3><i class="fa-solid fa-chart-line"></i> Histórico de Preços</h3>
+                            <table class="simple-table">
+                                <tr>
+                                    <td>Atual</td>
+                                    <td>R$ 25,00</td>
+                                    <td style="color: var(--verde);"><i class="fa-solid fa-arrow-up"></i></td>
+                                </tr>
+                                <tr>
+                                    <td>Mai/2026</td>
+                                    <td>R$ 22,00</td>
+                                    <td style="color: var(--cinza);">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Jan/2026</td>
+                                    <td>R$ 22,00</td>
+                                    <td style="color: var(--vermelho);"><i class="fa-solid fa-arrow-down"></i></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Últimas Movimentações -->
+                        <div class="info-box" style="flex: 1;">
+                            <div class="info-header">
+                                <h3><i class="fa-solid fa-arrow-right-arrow-left"></i> Últimas Movimentações</h3>
+                                <button class="btn-sm"><i class="fa-solid fa-plus"></i> Lançar</button>
+                            </div>
+                            <div class="activities-list" style="max-height: 150px;">
+                                <div class="activity">
+                                    <div class="activity-left">
+                                        <div class="activity-icon" style="background:#E8F5E9; color:#2E7D32;"><i class="fa-solid fa-arrow-down"></i></div>
+                                        <div class="activity-texts">
+                                            <strong>Venda (Feira)</strong>
+                                            <p>- 2 unidades</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-right"><small>Hoje, 09:30</small></div>
+                                </div>
+                                <div class="activity">
+                                    <div class="activity-left">
+                                        <div class="activity-icon" style="background:#E1F5FE; color:#0288D1;"><i class="fa-solid fa-arrow-up"></i></div>
+                                        <div class="activity-texts">
+                                            <strong>Entrada de Estoque</strong>
+                                            <p>+ 10 unidades</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-right"><small>05/06/2026</small></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="produtos.js"></script>
+</body>
+</html>
